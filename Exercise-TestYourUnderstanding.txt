@@ -1,0 +1,14 @@
+1. @GetMapping - local.3306/api/games - 200 OK
+   @PostMapping local.3306/api/games - 201 Created
+   @PuttMapping local.3306/api/games/id -200 OK
+   @DeleteMapping local.3306/api/games/id- 204 No Content
+
+2. @GetMapping - local.3306/api/games/id - 200 OK(When id Found) or 404 Not Found(When id Not Found)
+
+3.201 OK(When game found) - 201 Created(When game created) - 204 No Content(When game deleted)- 404 Not Found(When id not matched) - 400 Bad Request(When bad body request) - 500 Internal Server Error(Unexpected Error)
+
+4. Example(GET /api/deleteGame/5) - It uses get to delete game.
+   Example(POST /api/games) - Create should be 201  not 200
+
+5. @RestController - It marks the class as one that handles incoming HTTP requests. It tells Spring to send whatever each method returns straight back to the client as JSON
+ResponseEntity - So whenever you want anything other than a plain 200, you return a ResponseEntity and choose the code yourself
